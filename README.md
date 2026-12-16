@@ -2,7 +2,9 @@
 
 Developer A memilih `searching` untuk field pencarian. Developer B memilih `search-product` agar nama field spesifik untuk produk. Keduanya mengubah baris input yang sama dari versi dasar.
 
-## Timeline commit per branch
+## Situasi yang diamati
+
+### Timeline commit per branch
 
 ![Diagram riwayat commit main, developer-a, dan developer-b](docs/timeline-commit.svg)
 
@@ -22,6 +24,14 @@ Diagram menunjukkan percabangan kode dan merge pada `faef409` serta `4f3e9f1`. C
 | `main` | `e5b6d1a` | Dokumentasi marker dan hasil resolusi. |
 
 Kedua branch developer berasal dari `c41fcdc`. Setelah PR A digabung, perubahan `main` masuk ke `developer-b` melalui `4f3e9f1`. Pada riwayat yang diperiksa, `developer-b` belum digabung kembali ke `main`.
+
+## Soal
+
+Kamu adalah Developer B. Setelah perubahan Developer A masuk ke `main`, bagaimana kamu mengenali konflik pada field pencarian, memilih nama field yang tepat, dan menyelesaikan merge ke `developer-b` sebelum PR ke `main` dilanjutkan?
+
+## Menampilkan masalah
+
+PR Developer A dapat digabung otomatis ke `main`, tetapi perbandingan `developer-b` dengan `main` menunjukkan **Can’t automatically merge**. Kedua branch mengubah baris input yang sama: `main` memakai `searching`, sedangkan `developer-b` memakai `search-product`. Saat `main` digabung ke `developer-b`, Git meminta keputusan manual untuk baris tersebut.
 
 ## Flowchart penyelesaian konflik
 
@@ -54,7 +64,7 @@ Perintah `git pull` pada `developer-b` menggunakan upstream yang sudah diatur. U
 
 Alur mengikuti proses Case 2. Saat konflik muncul, baca marker dan edit `index.html` secara manual sebelum melanjutkan merge. Cabang tanpa konflik menunjukkan jalur ketika Git berhasil menggabungkan perubahan otomatis.
 
-## Pencatatan penyelesaian konflik
+## Langkah Penanganan konflik
 
 ### 1. Pull request Developer A ke main
 
