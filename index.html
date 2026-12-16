@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 2 — Pencarian Produk</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #eff6ff; color: #172554; margin: 0; }
+    main { max-width: 36rem; margin: 10vh auto; padding: 2rem; background: white; border-radius: 1rem; }
+    form { display: flex; gap: .75rem; }
+    input, button { font: inherit; padding: .7rem; border-radius: .5rem; }
+    input { flex: 1; min-width: 0; border: 1px solid #94a3b8; }
+    button { border: 0; background: #2563eb; color: white; cursor: pointer; }
+    #result { min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cari produk</h1>
+    <form id="product-search-form">
+      <input id="search-input" name="search-input" type="search" aria-label="Nama produk" placeholder="Masukkan nama produk">
+      <button type="submit">Cari</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const form = document.getElementById("product-search-form");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = form.querySelector('input[type="search"]').value.trim();
+      result.textContent = query ? `Mencari produk: ${query}` : "Masukkan nama produk terlebih dahulu.";
+    });
+  </script>
+</body>
+</html>
