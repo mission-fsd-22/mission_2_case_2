@@ -171,33 +171,35 @@ Setelah push, periksa kembali PR dari `developer-b` ke `main`. Jika GitHub menun
 
 Untuk membatalkan merge yang masih berlangsung, gunakan `git merge --abort`.
 
-## Hasil akhir dan verifikasi
+## Hasil akhir
 
-Pada commit `4f3e9f1`, `developer-b` memuat satu input `name="search-product"`. Pada `main` yang diperiksa, input masih bernama `searching`. PR B perlu digabung agar pilihan tersebut masuk ke `main`.
-
-Untuk memeriksa hasil resolusi pada branch B, gunakan
-
-```powershell
-git switch developer-b
-git status
-git show developer-b:index.html
-```
-
-Pastikan status tidak menunjukkan file unmerged. Buka `index.html` pada branch B dan uji kata kunci produk serta input kosong. Setelah PR digabung, periksa kembali isi form di `main`.
+Pada commit `4f3e9f1`, branch `developer-b` memuat satu input `name="search-product"` setelah konflik dengan `main` diselesaikan. Nama ini menunjukkan tujuan pencarian produk secara spesifik. Pada riwayat yang diperiksa, `main` masih memakai `searching`. Hasil resolusi masuk ke `main` setelah PR `developer-b` digabung.
 
 ## Review
 
 ### Penyebab konflik
 
-Developer A dan B mengubah baris input yang sama dari commit dasar `c41fcdc`. A memilih `searching`, sedangkan B memilih `search-product`. Git memerlukan keputusan manual untuk menentukan baris final saat kedua perubahan digabung.
+Developer A dan B berangkat dari commit dasar `c41fcdc` dan mengubah baris input yang sama di `index.html`. A memilih `searching`, sedangkan B memilih `search-product`. Ketika perubahan `main` ditarik ke `developer-b`, Git menemukan perubahan yang bertumpang tindih dan memerlukan keputusan manual tentang nama field.
 
-### Alasan memilih search-product
+Pada resolusi ini, kode **Current / Mine** dari `developer-b` dipertahankan karena `search-product` merupakan meaningful name yang menjelaskan objek pencarian.
 
-Pada merge ke `developer-b`, pilihan **Current / Mine** mempertahankan input B. Nama `search-product` menjelaskan objek pencarian secara spesifik dan meaningful sehingga tujuan field lebih mudah dipahami saat kode ditinjau.
+### Cara mencegah konflik
 
-### Pencegahan konflik
+#### Work discipline
 
-- Sepakati nama field sebelum mengubah form bersama.
-- Bagi pekerjaan berdasarkan komponen jika memungkinkan dan tinjau perubahan kecil secara berkala.
-- Perbarui branch fitur dari remote dan `main` sebelum membuka PR. Periksa status dan uji form setelah merge.
-- Gunakan review PR untuk memastikan referensi field dan perilaku form tetap konsisten.
+- Sepakati nama field sebelum beberapa orang mengubah form yang sama. Gunakan nama yang menjelaskan tujuan field dan pastikan referensi di kode tetap sesuai.
+- Bagi pekerjaan berdasarkan komponen jika memungkinkan dan tinjau perubahan kecil secara berkala agar perubahan yang bertumpang tindih terlihat lebih awal.
+
+#### Git discipline
+
+- Perbarui branch fitur dari remote dan `main` sebelum membuka PR. Contoh saat bekerja di `developer-b` dan sebelum perubahan `main` digabung:
+
+  ```sh
+  git fetch origin
+  git switch developer-b
+  git pull
+  git pull origin main
+  ```
+
+- Jika muncul konflik, periksa marker, pilih kode final, lalu uji form dan periksa `git status` sebelum melanjutkan merge.
+- Gunakan PR untuk menggabungkan perubahan ke `main`. Tinjau nama field dan uji form dengan kata kunci serta input kosong sebelum merge.
