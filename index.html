@@ -18,7 +18,7 @@
   <main>
     <h1>Cari produk</h1>
     <form id="product-search-form">
-      <input id="searching" name="searching" type="search" aria-label="Nama produk" placeholder="Masukkan nama produk">
+      <input type="text" name="searching" />
       <button type="submit">Cari</button>
     </form>
     <p id="result" role="status" aria-live="polite"></p>
@@ -28,7 +28,7 @@
     const result = document.getElementById("result");
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const query = form.querySelector('input[type="search"]').value.trim();
+      const query = form.querySelector('input[name]').value.trim();
       result.textContent = query ? `Mencari produk: ${query}` : "Masukkan nama produk terlebih dahulu.";
     });
   </script>
