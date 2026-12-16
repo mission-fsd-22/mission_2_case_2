@@ -70,24 +70,60 @@ Pada contoh ini, `HEAD` menunjuk ke `developer-b`, sedangkan bagian setelah `===
 
 ![Marker konflik dalam index.html](docs/images/06-marker-konflik.png)
 
-### 7. Memilih hasil akhir dan menyelesaikan merge
+### 7. Arti marker konflik
 
-Pertahankan nama `search-product` karena lebih spesifik untuk pencarian produk. Hapus marker konflik dan sisakan satu input berikut.
+Pada merge `main` ke `developer-b`, Git menampilkan marker berikut di `index.html`.
+
+```text
+<<<<<<< HEAD
+<input type="text" name="search-product" />
+=======
+<input type="text" name="searching" />
+>>>>>>> main
+```
+
+- `<<<<<<< HEAD` menandai awal perubahan pada branch aktif, yaitu `developer-b` dalam contoh ini.
+- `=======` memisahkan perubahan branch aktif dari perubahan yang masuk.
+- `>>>>>>> main` menandai akhir perubahan dari `main` yang sedang digabungkan.
+
+Nama setelah marker bergantung pada referensi yang digabung. Git dapat menampilkan `origin/main` atau hash commit jika referensinya berbeda.
+
+### 8. Memilih nama field dan menghapus marker
+
+Pilih `search-product` karena nama itu menjelaskan tujuan field secara spesifik. Konsep meaningful name membantu pembaca kode memahami bahwa field digunakan untuk mencari produk. Nama `searching` lebih umum.
+
+Pada screenshot, atribut yang digunakan adalah `name="search-product"`. Atribut `name` menentukan nama data form. Jika elemen juga memerlukan pengenal DOM, atribut `id="search-product"` dapat ditambahkan dengan memastikan referensi terkait tetap sesuai.
+
+Hapus ketiga marker dan baris input yang tidak dipilih. Hasil pada screenshot menyisakan satu input.
 
 ```html
 <input type="text" name="search-product" />
 ```
 
-Buka `index.html` di browser. Uji kata kunci produk dan input kosong. Setelah hasilnya sesuai, tandai konflik sebagai selesai dan buat merge commit.
+![Kode setelah konflik diselesaikan](docs/images/07-kode-hasil-resolusi.png)
+
+### 9. Menandai konflik selesai dan melanjutkan merge
+
+Buka `index.html` di browser. Uji kata kunci produk dan input kosong. Setelah hasilnya sesuai, masukkan file ke staging dan periksa statusnya.
 
 ```powershell
 git diff --check
 git add -- index.html
+git status
+```
+
+GitHub Desktop menampilkan **All conflicted files have been resolved** dan **0 conflicted files** setelah file ditandai selesai. Tombol **Continue merge** dapat digunakan untuk melanjutkan merge.
+
+![GitHub Desktop siap melanjutkan merge](docs/images/08-continue-merge.png)
+
+Buat merge commit dengan **Continue merge** di GitHub Desktop atau perintah berikut.
+
+```powershell
 git commit -m "Resolve product search field conflict"
 git status
 git push origin developer-b
 ```
 
-Setelah push, periksa kembali PR dari `developer-b` ke `main`. Jika GitHub menunjukkan tidak ada konflik, PR dapat digabung. Langkah ini merupakan tindak lanjut setelah kondisi pada screenshot keenam.
+Setelah push, periksa kembali PR dari `developer-b` ke `main`. Jika GitHub menunjukkan tidak ada konflik, PR dapat digabung. Screenshot terakhir menunjukkan kesiapan melanjutkan merge, sehingga commit dan push di atas merupakan langkah berikutnya.
 
-Jika ingin membatalkan merge yang masih berlangsung, gunakan `git merge --abort`.
+Untuk membatalkan merge yang masih berlangsung, gunakan `git merge --abort`.
