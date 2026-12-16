@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1334" width="760" height="1334" role="img" aria-labelledby="title desc">
+<title id="title">Flowchart penyelesaian konflik Case 2</title><desc id="desc">Perintah Git, pembacaan marker, resolusi manual dan merge PR.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+<rect width="760" height="1334" rx="14" fill="#f8fafc"/>
+<g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+<path d='M340 60 V82'/>
+<path d='M340 136 V154'/>
+<path d='M340 208 V226'/>
+<path d='M340 280 V298'/>
+<path d='M340 352 V370'/>
+<path d='M340 424 V442'/>
+<path d='M340 496 V514'/>
+<path d='M340 594 V620'/>
+<path d='M340 680 V698'/>
+<path d='M340 752 V770'/>
+<path d='M340 824 V842'/>
+<path d='M340 896 V914'/>
+<path d='M340 968 V986'/>
+<path d='M340 1040 V1058'/>
+<path d='M340 1112 V1130'/>
+<path d='M340 1184 V1202'/>
+<path d='M340 1256 V1274'/>
+<path d="M580 554 H690 V1085 H580"/>
+</g>
+<rect x='100' y='20' width='480' height='40' rx='10' fill='#dcfce7' stroke='#60a5fa'/>
+<text x='340' y='45' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Mulai</text>
+<rect x='100' y='82' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='114' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Buat dan merge PR developer-a ke main</text>
+<rect x='100' y='154' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='186' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Bandingkan developer-b dengan main</text>
+<rect x='100' y='226' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='258' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git fetch origin</text>
+<rect x='100' y='298' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='330' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git switch developer-b</text>
+<rect x='100' y='370' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='393' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git pull</text>
+<text x='340' y='411' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Perbarui developer-b lokal</text>
+<rect x='100' y='442' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='465' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git pull origin main</text>
+<text x='340' y='483' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Gabungkan main ke developer-b</text>
+<path d='M340 514 L580 554 L340 594 L100 554 Z' fill='#fef3c7' stroke='#d97706'/>
+<text x='340' y='559' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Konflik ditemukan?</text>
+<rect x='100' y='620' width='480' height='60' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='646' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Buka index.html dan baca marker</text>
+<text x='340' y='664' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>HEAD = developer-b, main = incoming</text>
+<rect x='100' y='698' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='721' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Pilih search-product dari developer-b</text>
+<text x='340' y='739' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Menggunakan meaningful name</text>
+<rect x='100' y='770' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='793' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Edit manual</text>
+<text x='340' y='811' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Hapus input searching dan semua marker</text>
+<rect x='100' y='842' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='874' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Uji kata kunci dan input kosong</text>
+<rect x='100' y='914' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='937' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git add index.html</text>
+<text x='340' y='955' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git status</text>
+<rect x='100' y='986' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='1018' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Continue merge / git commit</text>
+<rect x='100' y='1058' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='1090' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>git push origin developer-b</text>
+<rect x='100' y='1130' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='1162' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Periksa PR developer-b ke main</text>
+<rect x='100' y='1202' width='480' height='54' rx='10' fill='#dbeafe' stroke='#60a5fa'/>
+<text x='340' y='1234' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Merge PR jika siap</text>
+<rect x='100' y='1274' width='480' height='40' rx='10' fill='#dcfce7' stroke='#60a5fa'/>
+<text x='340' y='1299' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='16' fill='#0f172a'>Selesai</text>
+<g font-family="Arial" font-size="13" fill="#475569"><text x="358" y="611">Ya</text><text x="600" y="544">Tidak</text></g></svg>

@@ -6,7 +6,7 @@ Developer A memilih `searching` untuk field pencarian. Developer B memilih `sear
 
 ![Diagram riwayat commit main, developer-a, dan developer-b](docs/timeline-commit.svg)
 
-Diagram menunjukkan riwayat sampai commit `faef409`. Commit dokumentasi timeline ini belum ditampilkan.
+Diagram menunjukkan percabangan kode dan merge pada `faef409` serta `4f3e9f1`. Commit dokumentasi `74d51eb` dan `e5b6d1a` dirinci dalam tabel.
 
 | Branch | Commit | Kondisi |
 | --- | --- | --- |
@@ -17,8 +17,42 @@ Diagram menunjukkan riwayat sampai commit `faef409`. Commit dokumentasi timeline
 | `developer-b` | `3ae1fb0` | Developer B mengganti nama field menjadi `search-product`. |
 | `developer-b` | `3a97eaa` | Input disesuaikan menjadi `type="text"` dan `name="search-product"`. |
 | `main` | `faef409` | PR #1 dari `developer-a` digabung ke `main`. Isi form di `main` memakai `searching`. |
+| `developer-b` | `4f3e9f1` | Merge `main` pada `faef409` ke `developer-b`. Hasil input memakai `search-product`. |
+| `main` | `74d51eb` | Dokumentasi timeline dan langkah penyelesaian konflik. |
+| `main` | `e5b6d1a` | Dokumentasi marker dan hasil resolusi. |
 
-Kedua branch developer berasal dari `c41fcdc`. Saat ini `developer-b` belum digabung ke `main`. Karena keduanya mengubah baris input yang sama, penggabungan A dan B memerlukan pemilihan nama field.
+Kedua branch developer berasal dari `c41fcdc`. Setelah PR A digabung, perubahan `main` masuk ke `developer-b` melalui `4f3e9f1`. Pada riwayat yang diperiksa, `developer-b` belum digabung kembali ke `main`.
+
+## Flowchart penyelesaian konflik
+
+```mermaid
+flowchart TD
+    start([Mulai]) --> prA["Buat dan merge PR developer-a ke main"]
+    prA --> compare["Bandingkan developer-b dengan main"]
+    compare --> fetch["git fetch origin"]
+    fetch --> switchB["git switch developer-b"]
+    switchB --> pullB["git pull<br/>Perbarui branch lokal"]
+    pullB --> pullMain["git pull origin main<br/>Gabungkan main ke developer-b"]
+    pullMain --> conflict{"Konflik ditemukan?"}
+
+    conflict -->|Ya| inspect["Buka index.html dan baca marker<br/>HEAD = developer-b, main = incoming"]
+    inspect --> choose["Pilih search-product dari developer-b<br/>Menggunakan meaningful name"]
+    choose --> edit["Edit manual<br/>Hapus input searching dan semua marker"]
+    edit --> test["Uji form dengan kata kunci dan input kosong"]
+    test --> stage["git add index.html<br/>git status"]
+    stage --> commit["Continue merge / git commit"]
+    commit --> push["git push origin developer-b"]
+
+    conflict -->|Tidak| verify["Periksa git status dan hasil merge"]
+    verify --> push
+    push --> pr["Periksa PR developer-b ke main"]
+    pr --> merge["Merge PR jika siap"]
+    merge --> done([Selesai])
+```
+
+Perintah `git pull` pada `developer-b` menggunakan upstream yang sudah diatur. Untuk menarik `main` dengan cara merge, pastikan konfigurasi pull menggunakan merge. Jika Git meminta strategi integrasi, gunakan `git pull --no-rebase origin main`.
+
+Alur mengikuti proses Case 2. Saat konflik muncul, baca marker dan edit `index.html` secara manual sebelum melanjutkan merge. Cabang tanpa konflik menunjukkan jalur ketika Git berhasil menggabungkan perubahan otomatis.
 
 ## Pencatatan penyelesaian konflik
 
@@ -39,9 +73,9 @@ Setelah PR A masuk, perbandingan `developer-b` dengan `main` menampilkan **Can�
 Gambar memperlihatkan pemilih branch di GitHub Desktop. Pilih `developer-b`, lalu ambil informasi remote dan perbarui branch lokal dari `origin/developer-b`.
 
 ```powershell
-git switch developer-b
 git fetch origin
-git pull --ff-only origin developer-b
+git switch developer-b
+git pull
 ```
 
 ![Pemilih branch di GitHub Desktop](docs/images/03-pilih-branch.png)
@@ -51,7 +85,7 @@ git pull --ff-only origin developer-b
 Di GitHub Desktop, pilih **Merge into developer-b**, lalu pilih `main`. Setelah fetch, perintah berikut menggabungkan `main` terbaru dari remote ke branch aktif.
 
 ```powershell
-git pull --no-rebase origin main
+git pull origin main
 ```
 
 GitHub Desktop memperingatkan bahwa satu file akan mengalami konflik.
@@ -86,11 +120,20 @@ Pada merge `main` ke `developer-b`, Git menampilkan marker berikut di `index.htm
 - `=======` memisahkan perubahan branch aktif dari perubahan yang masuk.
 - `>>>>>>> main` menandai akhir perubahan dari `main` yang sedang digabungkan.
 
+Dalam contoh ini, baris input di antara `<<<<<<< HEAD` dan `=======` adalah versi `developer-b` yang aktif. Baris di antara `=======` dan `>>>>>>> main` adalah versi `main` yang masuk. Ketiga marker hanya penanda konflik yang perlu dihapus setelah memilih kode final.
+
 Nama setelah marker bergantung pada referensi yang digabung. Git dapat menampilkan `origin/main` atau hash commit jika referensinya berbeda.
 
 ### 8. Memilih nama field dan menghapus marker
 
 Pilih `search-product` karena nama itu menjelaskan tujuan field secara spesifik. Konsep meaningful name membantu pembaca kode memahami bahwa field digunakan untuk mencari produk. Nama `searching` lebih umum.
+
+Saat `main` digabung ke `developer-b`, pilihan pada editor konflik berarti
+
+- **Current / Mine** = `developer-b` → `search-product`.
+- **Incoming / Theirs** = `main` → `searching`.
+
+Untuk resolusi manual, buka `index.html`, pertahankan baris input `search-product`, lalu hapus baris `searching` beserta `<<<<<<< HEAD`, `=======`, dan `>>>>>>> main`. Jika membuka konflik di VS Code melalui GitHub Desktop, pilih **Accept Current Change** pada bagian input sebagai alternatif. Pilihan ini mempertahankan kode `developer-b` yang digunakan untuk pencarian produk. Periksa hasilnya sebelum menandai konflik selesai.
 
 Pada screenshot, atribut yang digunakan adalah `name="search-product"`. Atribut `name` menentukan nama data form. Jika elemen juga memerlukan pengenal DOM, atribut `id="search-product"` dapat ditambahkan dengan memastikan referensi terkait tetap sesuai.
 
@@ -124,6 +167,37 @@ git status
 git push origin developer-b
 ```
 
-Setelah push, periksa kembali PR dari `developer-b` ke `main`. Jika GitHub menunjukkan tidak ada konflik, PR dapat digabung. Screenshot terakhir menunjukkan kesiapan melanjutkan merge, sehingga commit dan push di atas merupakan langkah berikutnya.
+Setelah push, periksa kembali PR dari `developer-b` ke `main`. Jika GitHub menunjukkan tidak ada konflik, PR dapat digabung. Screenshot terakhir menunjukkan kesiapan melanjutkan merge. Commit `4f3e9f1` mencatat merge yang sudah selesai di `developer-b`; perintah di atas menjelaskan langkah saat resolusi dilakukan.
 
 Untuk membatalkan merge yang masih berlangsung, gunakan `git merge --abort`.
+
+## Hasil akhir dan verifikasi
+
+Pada commit `4f3e9f1`, `developer-b` memuat satu input `name="search-product"`. Pada `main` yang diperiksa, input masih bernama `searching`. PR B perlu digabung agar pilihan tersebut masuk ke `main`.
+
+Untuk memeriksa hasil resolusi pada branch B, gunakan
+
+```powershell
+git switch developer-b
+git status
+git show developer-b:index.html
+```
+
+Pastikan status tidak menunjukkan file unmerged. Buka `index.html` pada branch B dan uji kata kunci produk serta input kosong. Setelah PR digabung, periksa kembali isi form di `main`.
+
+## Review
+
+### Penyebab konflik
+
+Developer A dan B mengubah baris input yang sama dari commit dasar `c41fcdc`. A memilih `searching`, sedangkan B memilih `search-product`. Git memerlukan keputusan manual untuk menentukan baris final saat kedua perubahan digabung.
+
+### Alasan memilih search-product
+
+Pada merge ke `developer-b`, pilihan **Current / Mine** mempertahankan input B. Nama `search-product` menjelaskan objek pencarian secara spesifik dan meaningful sehingga tujuan field lebih mudah dipahami saat kode ditinjau.
+
+### Pencegahan konflik
+
+- Sepakati nama field sebelum mengubah form bersama.
+- Bagi pekerjaan berdasarkan komponen jika memungkinkan dan tinjau perubahan kecil secara berkala.
+- Perbarui branch fitur dari remote dan `main` sebelum membuka PR. Periksa status dan uji form setelah merge.
+- Gunakan review PR untuk memastikan referensi field dan perilaku form tetap konsisten.
