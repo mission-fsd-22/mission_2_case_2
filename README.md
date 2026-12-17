@@ -31,7 +31,19 @@ Kamu adalah Developer B. Setelah perubahan Developer A masuk ke `main`, bagaiman
 
 ## Menampilkan masalah
 
-PR Developer A dapat digabung otomatis ke `main`, tetapi perbandingan `developer-b` dengan `main` menunjukkan **Can’t automatically merge**. Kedua branch mengubah baris input yang sama: `main` memakai `searching`, sedangkan `developer-b` memakai `search-product`. Saat `main` digabung ke `developer-b`, Git meminta keputusan manual untuk baris tersebut.
+Pada saat PR Developer A masuk ke `main`, perbandingan `developer-b` dengan `main` menunjukkan **Can’t automatically merge**. Kedua branch mengubah baris input yang sama: `main` memakai `searching`, sedangkan `developer-b` memakai `search-product`. Saat `main` digabung ke `developer-b`, Git meminta keputusan manual untuk baris tersebut.
+
+Pada clone baru, branch `developer-b` sudah berisi commit resolusi `4f3e9f1`, sehingga menarik `main` saat ini tidak menampilkan konflik tersebut. Untuk mengulang kondisi **sebelum resolusi** tanpa mengubah branch `developer-b`, jalankan dari repository yang bersih:
+
+```powershell
+git switch -c replay-case-2 3a97eaa
+git merge faef409
+git status --short
+```
+
+Commit `3a97eaa` adalah kondisi Developer B sebelum merge, sedangkan `faef409` adalah kondisi `main` setelah PR Developer A masuk. Perintah `git merge` akan berhenti dengan `CONFLICT (content)` pada `index.html`; `git status --short` menampilkan `UU index.html`. Buka file itu untuk melihat marker konflik. Nama setelah marker penutup dapat berupa `faef409`, karena replay menggabungkan commit tersebut secara langsung.
+
+Jika hanya ingin melihat konflik, batalkan replay dengan `git merge --abort`. Langkah penyelesaian di bawah mendokumentasikan kejadian asli pada branch `developer-b` sebelum commit `4f3e9f1` dibuat.
 
 ## Flowchart penyelesaian konflik
 
